@@ -1,5 +1,5 @@
 // Shared pieces the pages are built from.
-import { site, categories } from "./data.mjs";
+import { site, categories, species } from "./data.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -68,3 +68,23 @@ export const quoteSection = (source) => `
     </div>
   </div>
 </section>`;
+
+// The room, advertised: a picture of it, one line, one big button. `slug` is the timber it opens on.
+export const roomPromo = (slug = "spotted-gum", tone = "") => `
+<section class="roompromo ${tone}">
+  <div class="wrap roompromo__in">
+    <a class="roompromo__pic frame" href="/timber-species" data-room="${slug}" data-reveal="photo" aria-label="Open the 3D room">
+      ${img("room-promo", "A living room with a spotted gum floor, shown in the 3D room", { w: 1420, h: 940 })}
+      <span class="roompromo__play"><i></i>Open the room</span>
+    </a>
+    <div class="roompromo__copy">
+      <p class="kicker"><i class="dot"></i>The 3D room</p>
+      <h2 class="h-lg" data-split>See the timber in a room</h2>
+      <p>Pick any of our ${species.length} timbers and see its colour and grain on the floor, a door and the skirting of a real-sized room. Look around, then ask us about it.</p>
+      <a class="btn btn--primary btn--xl" href="/timber-species" data-room="${slug}"><span>Open the room</span><i class="btn__cell">${arrow}</i></a>
+    </div>
+  </div>
+</section>`;
+
+// What room.js needs to know about each timber. Put it once on any page with [data-room] buttons.
+export const roomData = `<script type="application/json" id="species-data">${JSON.stringify(species.map(({ slug, name, type, text }) => ({ slug, name, type, text })))}</script>`;

@@ -1,5 +1,5 @@
 import { site, categories, species, reviews, catalogues, services, brands } from "../data.mjs";
-import { esc, arrow, btn, img, quoteSection } from "../ui.mjs";
+import { esc, arrow, btn, img, quoteSection, roomData, roomPromo } from "../ui.mjs";
 import { drawings, ruler } from "../draw.mjs";
 
 const work = [
@@ -43,24 +43,14 @@ export default {
   ${ruler()}
 </section>
 
-<section class="band statement">
-  <div class="wrap">
-    <p class="statement__text" data-words>Bettawood started by selling outdoor treated pine. It is now one of South Australia’s leading suppliers and builders in the outdoor building industry. We design it, build it or supply it as a kit, and we handle the council approval. Timber is our passion.</p>
-    <div class="statement__foot" data-rule>
-      <p>Come and see the display yard at ${site.street}, ${site.suburb}. Open Monday to Friday.</p>
-      ${btn("About Bettawood", "/about", "line")}
-    </div>
-  </div>
-</section>
-
 <section class="band band--ink rack" id="species">
   <div class="wrap rack__head">
     <h2 class="h-xl" data-split>In the rack</h2>
-    <p class="lede">The timbers we build decks, stairs, screens and fences with. Pick one and ask us about it.</p>
+    <p class="lede">The timbers we build decks, stairs, screens and fences with. Tap one to see it laid in a room.</p>
   </div>
   <div class="rack__boards" data-rack role="list">
     ${species.map((s, i) => `
-    <a class="board${i === 0 ? " is-open" : ""}" role="listitem" href="/timber-species#${s.slug}" style="--i:${i}" data-board>
+    <a class="board${i === 0 ? " is-open" : ""}" role="listitem" href="/timber-species#${s.slug}" style="--i:${i}" data-board data-room="${s.slug}">
       <img src="/images/timber/${s.slug}-v.webp" alt="" width="1200" height="2122" loading="lazy" decoding="async">
       <span class="board__tag"><i class="dot"></i>${s.name}</span>
       <span class="board__info">
@@ -68,7 +58,7 @@ export default {
         <strong>${s.name}</strong>
         <span>${s.text}</span>
         <span class="board__uses">${s.uses.join(" · ")}</span>
-        <span class="board__go">Ask about ${s.name} ${arrow}</span>
+        <span class="board__go">See it in a room ${arrow}</span>
       </span>
     </a>`).join("")}
   </div>
@@ -76,7 +66,10 @@ export default {
     <p class="mono"><span data-rack-count>01 / ${species.length}</span><span class="rack__hint"> · swipe along the boards, tap one to open it</span></p>
     <a class="tlink tlink--light" href="/timber-species">Compare all timbers ${arrow}</a>
   </div>
+  ${roomData}
 </section>
+
+${roomPromo("spotted-gum")}
 
 <section class="band range" id="range">
   <div class="wrap range__in">
