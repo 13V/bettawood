@@ -1,5 +1,6 @@
 // Shared pieces the pages are built from.
 import { site, categories, species, services, brands, catalogues } from "./data.mjs";
+import { serviceIcons } from "./icons.mjs";
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -25,45 +26,57 @@ export const pageHead = ({ kicker, title, lede }) => `
   </div>
 </section>`;
 
+const ico = {
+  phone: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a12.5 12.5 0 0 0 6.4 6.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2C10.9 19 5 13.1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
+};
+const interests = [...categories.map((c) => c.name), "DIY kit", "Trade account", "Something else"];
+
 export const quoteForm = (source) => `
 <form class="form" data-enquiry data-source="${source}" novalidate>
+  <fieldset class="pick">
+    <legend>What are you after?</legend>
+    <div class="pick__opts">
+      ${interests.map((n) => `<label class="pick__opt"><input type="radio" name="interest" value="${esc(n)}"><span>${n}</span></label>`).join("")}
+    </div>
+  </fieldset>
   <div class="form__row">
     <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
     <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
   </div>
   <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-  <label class="field"><span>What are you after?</span>
-    <select name="interest">
-      <option value="">Choose one</option>
-      ${categories.map((c) => `<option>${c.name}</option>`).join("")}
-      <option>DIY kit</option>
-      <option>Trade account</option>
-      <option>Something else</option>
-    </select>
-  </label>
   <label class="field"><span>The job</span><textarea name="message" rows="4" placeholder="What you're building, rough sizes, or the timber and quantities you need." required></textarea></label>
   <label class="field field--hp" aria-hidden="true"><span>Company website</span><input name="website" tabindex="-1" autocomplete="off"></label>
   <div class="form__foot">
-    <button class="btn btn--primary" type="submit"><span>Send it to Bettawood</span><i class="btn__cell">${arrow}</i></button>
+    <button class="btn btn--primary btn--block" type="submit"><span>Send it to Bettawood</span><i class="btn__cell">${arrow}</i></button>
     <p class="form__note">Answered in trading hours. Or ring <a href="${site.phoneHref}">${site.phone}</a>.</p>
   </div>
   <p class="form__status" role="status" aria-live="polite" data-status></p>
 </form>`;
 
+// The quote section: how it works and how to reach the yard on the left, the form in a card on the right.
 export const quoteSection = (source) => `
 <section class="band band--ink quote" id="quote">
+  <div class="quote__bg" aria-hidden="true"><img src="/images/slides/yard-end.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
   <div class="wrap quote__in">
     <div class="quote__copy">
+      <p class="kicker kicker--light"><i class="dot"></i>Get a quote</p>
       <h2 class="h-xl" data-split>What are you building?</h2>
       <p class="lede">Send a rough size and what you have in mind, or a list of timber. You'll hear back from someone who builds them.</p>
-      <dl class="lines" data-rule>
-        <div><dt>Ring</dt><dd><a href="${site.phoneHref}">${site.phone}</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-        <div><dt>Yard</dt><dd><a href="${site.maps}" target="_blank" rel="noopener">${site.street}, ${site.suburb}</a></dd></div>
-      </dl>
+      <ol class="steps">
+        <li><span class="mono">01</span><strong>Tell us the job</strong><span>A few lines, a sketch or a timber list.</span></li>
+        <li><span class="mono">02</span><strong>We come back to you</strong><span>By phone or email, in trading hours.</span></li>
+        <li><span class="mono">03</span><strong>Design, quote, approvals</strong><span>Drawings and council paperwork if it needs them.</span></li>
+      </ol>
+      <div class="reach">
+        <a class="reach__card" href="${site.phoneHref}"><i>${ico.phone}</i><span><small>Ring the yard</small>${site.phone}</span></a>
+        <a class="reach__card" href="mailto:${site.email}"><i>${ico.mail}</i><span><small>Email</small>${site.email}</span></a>
+        <a class="reach__card" href="${site.maps}" target="_blank" rel="noopener"><i>${ico.pin}</i><span><small>Display yard</small>${site.street}, ${site.suburb}</span></a>
+      </div>
     </div>
-    <div class="docket" data-reveal>
-      <p class="docket__head"><span>Quote request</span><span>Bettawood · Glandore</span></p>
+    <div class="qcard" data-reveal>
+      <div class="qcard__head"><h3>Quote request</h3><p>Bettawood · ${site.suburb}</p></div>
       ${quoteForm(source)}
     </div>
   </div>
@@ -96,7 +109,7 @@ export const servicesGrid = (title = "Design, approvals, kits and trade", tone =
     <div class="svc__head"><h2 class="h-md" data-split>${title}</h2><a class="tlink" href="/contact#quote">Ask about a job ${arrow}</a></div>
     <ol class="svc__grid">
       ${services.map(([t, d], i) => `
-      <li class="svc__card" data-reveal><span class="mono">${String(i + 1).padStart(2, "0")}</span><h3>${t}</h3><p>${d}</p></li>`).join("")}
+      <li class="svc__card" data-reveal><div class="svc__top">${serviceIcons[i] || ""}<span class="mono">${String(i + 1).padStart(2, "0")}</span></div><h3>${t}</h3><p>${d}</p></li>`).join("")}
     </ol>
   </div>
   <div class="marquee" aria-label="Brands we build with: ${brands.join(", ")}">

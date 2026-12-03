@@ -1,0 +1,24 @@
+/* Service cards: custom drawings (src/icons.mjs). Link after site.css. */
+.svc__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.svc__top .mono { margin-top: 2px; }
+.svc-ico { width: clamp(88px, 8vw, 110px); height: auto; overflow: visible; color: var(--text); transition: transform 500ms var(--ease-out, ease); }
+.svc-ico .dwg__fine { stroke-width: 1; opacity: 0.6; }
+.svc-ico .acc { stroke: var(--red); }
+.svc-ico .acc--amber { stroke: #c98a2e; }
+.svc-ico .acc-fill, .svc-ico__brush { transition: transform 500ms var(--ease-out, ease), opacity 700ms ease; }
+.svc-ico .acc-fill, .svc-ico .acc { transform-box: view-box; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .svc__card:hover .svc-ico { transform: translateY(-3px); }
+  .svc__card:hover .svc-ico--painting .svc-ico__brush { transform: translate(4px, -1px); }
+  .svc__card:hover .svc-ico--painting .acc-fill { transform: translateX(3px); }
+  .svc__card:hover .svc-ico--building .acc, .svc__card:hover .svc-ico--building .acc-fill { transform: translateY(5px); }
+  .svc__card:hover .svc-ico--kits .acc, .svc__card:hover .svc-ico--kits .acc-fill { transform: rotate(5deg); transform-origin: 40px 38px; }
+  .svc__card:hover .svc-ico--council .acc, .svc__card:hover .svc-ico--council .acc-fill { transform: rotate(-8deg); transform-origin: 64px 44px; }
+  .svc__card:hover .svc-ico--design .acc, .svc__card:hover .svc-ico--design .acc-fill { transform: translate(-1px, -2px); }
+  .svc__card:hover .svc-ico--trade .acc { transform: translateX(-3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .svc-ico:not(.is-in) .acc-fill { opacity: 0; }
+  html.js .svc-ico.is-in .acc-fill { transition-delay: 900ms; }
+}

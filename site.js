@@ -411,8 +411,8 @@
     const msg = $('[data-enquiry] textarea[name="message"]');
     if (ask && msg && !msg.value) msg.value = `${ask.dataset.ask}: `;
     const a = e.target.closest("[data-interest]");
-    const select = $('[data-enquiry] select[name="interest"]');
-    if (a && select) select.value = a.dataset.interest;
+    const pick = a && $$('[data-enquiry] input[name="interest"]').find((r) => r.value === a.dataset.interest);
+    if (pick) pick.checked = true;
   });
 
   /* ---------- Enquiry form: "thanks" only after the server confirms it has the enquiry ---------- */

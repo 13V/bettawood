@@ -19,8 +19,8 @@ ${pageHead({ kicker: "Contact", title: "Ring, write or walk in", lede: "A quote,
     <dl class="hours hours--lg">${site.hours.map(([d, t]) => `<div><dt>${d}</dt><dd>${t}</dd></div>`).join("")}</dl>
     <p>Saturday trading stopped on 10 May 2025.</p>
   </div>
-  <div class="docket">
-    <p class="docket__head"><span>Quote request</span><span>Bettawood · Glandore</span></p>
+  <div class="qcard">
+    <div class="qcard__head"><h3>Quote request</h3><p>Bettawood · Glandore</p></div>
     ${quoteForm("contact")}
   </div>
 </section>
