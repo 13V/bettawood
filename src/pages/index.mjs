@@ -29,14 +29,14 @@ const slides = [
     text: "Pre-primed Design Pine and laminated merbau for pergola frames, painted in our spray booth before they go up.", cta: "Pergolas", href: "/products#pergolas" },
 ];
 
-// The row of photos under the hero.
+// Under the hero: the range as five photos laid edge to edge like boards; the one you point at opens up.
 const tiles = [
-  ["Timber and supplies", "/products#supplies", "yard", "The Bettawood yard on South Road, Glandore"],
-  ["Carports", "/products#carports", "carports", "A gabled carport beside a brick house"],
-  ["Decking", "/products#decking", "decking", "A hardwood deck under a gabled verandah"],
-  ["Pergolas", "/products#pergolas", "pergolas", "A timber pergola with a clear roof"],
-  ["Fencing", "/products#fencing", "fencing", "A painted picket fence behind a new garden"],
-];
+  ["Pergolas and verandahs", "/products#pergolas", "pergolas", "A timber pergola with a clear roof", "Designed with you and built by our own team."],
+  ["Decking", "/products#decking", "decking", "A hardwood deck under a gabled verandah", "Hardwood or composite, built for you or packed as a DIY kit."],
+  ["Carports", "/products#carports", "carports", "A gabled carport beside a brick house", "Steel posts, Colorbond roofs and roller doors."],
+  ["Fencing and screens", "/products#fencing", "fencing", "A painted picket fence behind a new garden", "Pickets, heritage wire, battens and lattice."],
+  ["Timber and supplies", "/products#supplies", "yard", "The Bettawood yard on South Road, Glandore", "The display yard on South Road, open weekdays."],
+]
 
 export default {
   title: "Bettawood | Pergolas, Verandahs, Decks and Outdoor Timber, Adelaide",
@@ -80,13 +80,26 @@ export default {
   </div>
 </section>
 
-<section class="tiles" aria-label="What we do">
-  <div class="wrap tiles__in">
-    ${tiles.map(([name, href, file, alt]) => `
-    <a class="tile" href="${href}" data-reveal>
-      <span class="tile__pic">${img(`tiles/${file}`, alt, { w: 720, h: 900 })}</span>
-      <span class="tile__name">${name} ${arrow}</span>
-    </a>`).join("")}
+<section class="band boards-band" aria-labelledby="idx-h">
+  <div class="wrap boards__head">
+    <h2 class="h-lg" id="idx-h" data-split>Built by us, or picked up from the yard</h2>
+    <p class="mono boards__hint">Point at a board</p>
+  </div>
+  <div class="wrap">
+    <ol class="boards" data-idx>
+      ${tiles.map(([name, href, file, alt, line], i) => `
+      <li class="boards__li">
+        <a class="bd${i === 0 ? " is-on" : ""}" href="${href}" data-idx-row="${i}">
+          ${img(`tiles/${file}`, alt, { w: 720, h: 900 })}
+          <span class="bd__n mono">${String(i + 1).padStart(2, "0")}</span>
+          <span class="bd__text">
+            <span class="bd__name">${name}</span>
+            <span class="bd__line">${line}</span>
+          </span>
+          <span class="bd__go">${arrow}</span>
+        </a>
+      </li>`).join("")}
+    </ol>
   </div>
 </section>
 

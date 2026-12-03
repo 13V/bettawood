@@ -149,6 +149,28 @@
     if (auto) requestAnimationFrame(tick);
   }
 
+
+  /* ---------- The index under the hero: the photo wipes to the line you point at or tab to ---------- */
+  const idx = $("[data-idx]");
+  if (idx) {
+    const rows = $$("[data-idx-row]", idx), stage = $("[data-idx-stage]"), pics = stage ? $$(".idx__pic", stage) : [], count = $("[data-idx-count]");
+    let on = 0;
+    const pick = (n) => {
+      if (n === on) return;
+      rows[on].classList.remove("is-on");
+      pics.forEach((p) => p.classList.remove("was-on"));
+      if (pics[on]) { pics[on].classList.remove("is-on"); pics[on].classList.add("was-on"); }
+      on = n;
+      rows[on].classList.add("is-on");
+      if (pics[on]) pics[on].classList.add("is-on");
+      if (count) count.textContent = `${String(on + 1).padStart(2, "0")} / ${String(rows.length).padStart(2, "0")}`;
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener("pointerenter", () => pick(i));
+      r.addEventListener("focus", () => pick(i));
+    });
+  }
+
   const hero = $("[data-hero]");
   if (hero) onScrollFrame(() => {
     const p = clamp(scrollY / innerHeight);
