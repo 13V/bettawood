@@ -13,8 +13,7 @@
 <meta name="theme-color" content="#14100c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="/images/hero-wide.webp" media="(min-width: 700px)">
-<link rel="preload" as="image" href="/images/hero-tall.webp" media="(max-width: 699px)">
+<link rel="preload" as="image" href="/images/slides/yard-start.webp">
 <link rel="stylesheet" href="/site.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://www.bettawood.com.au/#business","name":"Bettawood (Outdoor Timber & Building Supplies)","url":"https://www.bettawood.com.au","telephone":"+61882978844","email":"info@bettawood.com.au","image":"https://www.bettawood.com.au/images/og.jpg","address":{"@type":"PostalAddress","streetAddress":"708 South Road","addressLocality":"Glandore","addressRegion":"SA","postalCode":"5037","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"07:30","closes":"16:00"}]}</script>
@@ -56,22 +55,28 @@
 <section class="hero hero--slides" data-hero data-slides>
   <div class="hero__slides">
     
-    <figure class="slide is-on" data-slide aria-hidden="false">
-      <picture class="hero__photo slide__photo" data-hero-photo>
+    <figure class="slide is-on" data-slide data-dur="9000" aria-hidden="false">
+      <div class="slide__photo"><video data-slide-video muted playsinline preload="auto" autoplay poster="/images/slides/yard-start.webp" data-end="/images/slides/yard-end.webp" aria-label="Flying down to the Bettawood timber yard on South Road">
+        <source src="/media/yard-drone-720.mp4" type="video/mp4" media="(max-width: 899px)">
+        <source src="/media/yard-drone-1080.mp4" type="video/mp4">
+      </video></div>
+    </figure>
+    <figure class="slide" data-slide data-dur="7000" aria-hidden="true">
+      <picture class="slide__photo">
         <source media="(max-width: 699px)" srcset="/images/hero-tall.webp" width="1000" height="1600">
-        <img src="/images/hero-wide.webp" alt="A gabled verandah over a timber deck" width="1920" height="1200" fetchpriority="high">
+        <img src="/images/hero-wide.webp" alt="A gabled verandah over a timber deck" width="1920" height="1200" loading="lazy" decoding="async">
       </picture>
     </figure>
-    <figure class="slide" data-slide aria-hidden="true">
+    <figure class="slide" data-slide data-dur="7000" aria-hidden="true">
       <div class="slide__photo"><img src="/images/slides/decking.webp" alt="A blackbutt deck with a glass balustrade, looking out to sea" width="1920" height="1072" loading="lazy" decoding="async" style="object-position:50% 70%"></div>
     </figure>
-    <figure class="slide" data-slide aria-hidden="true">
+    <figure class="slide" data-slide data-dur="7000" aria-hidden="true">
       <div class="slide__photo"><img src="/images/slides/cedar.webp" alt="A ceiling lined in western red cedar boards" width="1920" height="1072" loading="lazy" decoding="async" style="object-position:50% 40%"></div>
     </figure>
-    <figure class="slide" data-slide aria-hidden="true">
+    <figure class="slide" data-slide data-dur="7000" aria-hidden="true">
       <div class="slide__photo"><img src="/images/slides/modwood.webp" alt="A Modwood composite deck with a glass balustrade" width="1920" height="1072" loading="lazy" decoding="async" style="object-position:50% 60%"></div>
     </figure>
-    <figure class="slide" data-slide aria-hidden="true">
+    <figure class="slide" data-slide data-dur="7000" aria-hidden="true">
       <div class="slide__photo"><img src="/images/slides/design-pine.webp" alt="A large white Design Pine pergola on a rooftop" width="1920" height="1072" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
     </figure>
   </div>
@@ -81,12 +86,23 @@
     <div class="hero__copy" aria-live="polite">
       
       <div class="slide__copy is-on" data-slide-copy>
-        <p class="slide__k mono">Designed and built by our team</p>
+        <p class="slide__k mono">708 South Road, Glandore</p>
         <p class="h-mega" data-split>Pergolas, decks and the timber to build them</p>
         <div class="hero__row">
-          <p class="hero__lede">A family owned South Australian business. We design and build pergolas, verandahs, decks and carports, and supply the timber for those who would rather build it themselves.</p>
+          <p class="hero__lede">A family owned South Australian business. We design and build pergolas, verandahs, decks and carports, and supply the timber from our Glandore yard for those who would rather build it themselves.</p>
           <div class="hero__cta">
             <a class="btn btn--light" href="/products"><span>What we build</span><i class="btn__cell"><svg class="i-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></a>
+            <a class="btn btn--line-light" href="/contact#quote"><span>Get a quote</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="slide__copy" data-slide-copy hidden>
+        <p class="slide__k mono">Designed and built by our team</p>
+        <p class="h-mega">Pergolas and verandahs, built by us</p>
+        <div class="hero__row">
+          <p class="hero__lede">Gabled, flat and open pergolas, verandahs and gazebos, drawn up with you in 3D, approved by council and built by our own team.</p>
+          <div class="hero__cta">
+            <a class="btn btn--light" href="/products#pergolas"><span>Pergolas</span><i class="btn__cell"><svg class="i-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></a>
             <a class="btn btn--line-light" href="/contact#quote"><span>Get a quote</span></a>
           </div>
         </div>
@@ -138,7 +154,7 @@
     </div>
   </div>
   <div class="hero__tabs" role="tablist" aria-label="Featured">
-    <button type="button" role="tab" class="htab" aria-selected="true" data-slide-tab><span class="mono">01</span>Pergolas and verandahs<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">02</span>Boral hardwood<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">03</span>Cedar Sales<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">04</span>Modwood<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">05</span>Design Pine<i class="htab__bar"></i></button>
+    <button type="button" role="tab" class="htab" aria-selected="true" data-slide-tab><span class="mono">01</span>The yard<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">02</span>Pergolas and verandahs<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">03</span>Boral hardwood<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">04</span>Cedar Sales<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">05</span>Modwood<i class="htab__bar"></i></button><button type="button" role="tab" class="htab" aria-selected="false" data-slide-tab><span class="mono">06</span>Design Pine<i class="htab__bar"></i></button>
   </div>
 </section>
 

@@ -17,8 +17,10 @@ const work = [
 
 // The hero: a slide for what Bettawood builds, then the brands it builds with, as on the current site.
 const slides = [
-  { tab: "Pergolas and verandahs", kicker: "Designed and built by our team", title: "Pergolas, decks and the timber to build them", img: null, alt: "A gabled verandah over a timber deck",
-    text: "A family owned South Australian business. We design and build pergolas, verandahs, decks and carports, and supply the timber for those who would rather build it themselves.", cta: "What we build", href: "/products" },
+  { tab: "The yard", kicker: "708 South Road, Glandore", title: "Pergolas, decks and the timber to build them", video: true, dur: 9000, alt: "Flying down to the Bettawood timber yard on South Road",
+    text: "A family owned South Australian business. We design and build pergolas, verandahs, decks and carports, and supply the timber from our Glandore yard for those who would rather build it themselves.", cta: "What we build", href: "/products" },
+  { tab: "Pergolas and verandahs", kicker: "Designed and built by our team", title: "Pergolas and verandahs, built by us", img: null, alt: "A gabled verandah over a timber deck",
+    text: "Gabled, flat and open pergolas, verandahs and gazebos, drawn up with you in 3D, approved by council and built by our own team.", cta: "Pergolas", href: "/products#pergolas" },
   { tab: "Boral hardwood", kicker: "Hardwood decking", title: "Decks in Australian hardwood", img: "decking", alt: "A blackbutt deck with a glass balustrade, looking out to sea", pos: "50% 70%",
     text: "Jarrah, blackbutt, spotted gum, merbau and karri, including Boral's 135 × 32 commercial boards. Built by us, or supplied as a DIY kit.", cta: "Decking", href: "/products#decking" },
   { tab: "Cedar Sales", kicker: "Western red cedar", title: "Cedar lining and cladding", img: "cedar", alt: "A ceiling lined in western red cedar boards", pos: "50% 40%",
@@ -42,17 +44,21 @@ export default {
   title: "Bettawood | Pergolas, Verandahs, Decks and Outdoor Timber, Adelaide",
   description: "Family owned Adelaide designers and builders of pergolas, verandahs, decks, carports and fencing, and suppliers of outdoor timber. Glandore display yard. Ask for a quote.",
   overlay: true,
-  preload: `<link rel="preload" as="image" href="/images/hero-wide.webp" media="(min-width: 700px)">
-<link rel="preload" as="image" href="/images/hero-tall.webp" media="(max-width: 699px)">`,
+  preload: `<link rel="preload" as="image" href="/images/slides/yard-start.webp">`,
   body: `
 <section class="hero hero--slides" data-hero data-slides>
   <div class="hero__slides">
     ${slides.map((sl, i) => `
-    <figure class="slide${i === 0 ? " is-on" : ""}" data-slide aria-hidden="${i === 0 ? "false" : "true"}">
-      ${i === 0
-        ? `<picture class="hero__photo slide__photo" data-hero-photo>
+    <figure class="slide${i === 0 ? " is-on" : ""}" data-slide data-dur="${sl.dur || 7000}" aria-hidden="${i === 0 ? "false" : "true"}">
+      ${sl.video
+        ? `<div class="slide__photo"><video data-slide-video muted playsinline preload="auto" autoplay poster="/images/slides/yard-start.webp" data-end="/images/slides/yard-end.webp" aria-label="${esc(sl.alt)}">
+        <source src="/media/yard-drone-720.mp4" type="video/mp4" media="(max-width: 899px)">
+        <source src="/media/yard-drone-1080.mp4" type="video/mp4">
+      </video></div>`
+        : sl.img === null
+        ? `<picture class="slide__photo">
         <source media="(max-width: 699px)" srcset="/images/hero-tall.webp" width="1000" height="1600">
-        <img src="/images/hero-wide.webp" alt="${esc(sl.alt)}" width="1920" height="1200" fetchpriority="high">
+        <img src="/images/hero-wide.webp" alt="${esc(sl.alt)}" width="1920" height="1200" loading="lazy" decoding="async">
       </picture>`
         : `<div class="slide__photo"><img src="/images/slides/${sl.img}.webp" alt="${esc(sl.alt)}" width="1920" height="1072" loading="lazy" decoding="async" style="object-position:${sl.pos || "50% 50%"}"></div>`}
     </figure>`).join("")}

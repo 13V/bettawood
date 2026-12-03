@@ -105,7 +105,16 @@
   if (slider) {
     const slides = $$("[data-slide]", slider), copies = $$("[data-slide-copy]", slider), tabs = $$("[data-slide-tab]", slider);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const DUR = 7000;
+    const durOf = (n) => +slides[n].dataset.dur || 7000;
+    // The first slide is a drone clip that flies down to the yard: it plays once each time its slide comes round
+    // and rests on its last frame. With reduced motion or Save-Data it shows that last frame and never plays.
+    const vid = $("[data-slide-video]", slider);
+    const noVideo = still || (navigator.connection || {}).saveData;
+    if (vid && noVideo) { vid.removeAttribute("autoplay"); vid.preload = "none"; vid.poster = vid.dataset.end; vid.pause(); }
+    const playVid = (n) => {
+      if (!vid || noVideo) return;
+      if (slides[n].contains(vid)) { try { vid.currentTime = 0; } catch {} vid.play().catch(() => {}); } else vid.pause();
+    };
     let cur = 0, t0 = performance.now(), held = false, seen = true, auto = !still;
     const clearBar = (t) => t.style.setProperty("--p", "");
     const show = (n, focus) => {
@@ -118,6 +127,7 @@
       copies[cur].hidden = false; copies[cur].classList.add("is-on", "is-in");
       tabs[cur].setAttribute("aria-selected", "true"); tabs[cur].tabIndex = 0;
       if (focus) tabs[cur].focus();
+      playVid(cur);
       const bar = tabs[cur].parentElement;
       if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[cur].offsetLeft - 16, behavior: "smooth" });
       t0 = performance.now();
@@ -141,7 +151,7 @@
       if (!auto) return;
       if (held || !seen || document.hidden) t0 += now - last;
       last = now;
-      const p = Math.min(1, (now - t0) / DUR);
+      const p = Math.min(1, (now - t0) / durOf(cur));
       tabs[cur].style.setProperty("--p", p.toFixed(4));
       if (p >= 1) show((cur + 1) % slides.length);
       requestAnimationFrame(tick);
