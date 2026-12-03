@@ -12,7 +12,7 @@ ${pageHead({ kicker: "Contact", title: "Ring, write or walk in", lede: "A quote,
     <dl class="cards">
       <div><dt>Ring</dt><dd><a href="${site.phoneHref}">${site.phone}</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-      <div><dt>Display yard</dt><dd>${site.street}, ${site.suburb} ${site.state} ${site.postcode}<br>Pergolas, carports and decking on display, with timber and building supplies.<br><a class="tlink" href="${site.maps}" target="_blank" rel="noopener">Open in Maps ${arrow}</a></dd></div>
+      <div><dt>Display yard</dt><dd>${site.street},<br>${site.suburb} ${site.state} ${site.postcode}<br>Pergolas, carports and decking on display, with timber and building supplies.<br><a class="tlink" href="${site.maps}" target="_blank" rel="noopener">Open in Maps ${arrow}</a></dd></div>
       <div><dt>Trade accounts</dt><dd>Builders and trades can open an account with the yard. Ask when you ring or write.</dd></div>
     </dl>
     <h2 class="mono">Trading hours</h2>
