@@ -15,6 +15,29 @@ const work = [
   ["A deck wrapped in horizontal boards", "Decking"],
 ];
 
+// The hero: a slide for what Bettawood builds, then the brands it builds with, as on the current site.
+const slides = [
+  { tab: "Pergolas and verandahs", kicker: "Designed and built by our team", title: "Pergolas, decks and the timber to build them", img: null, alt: "A gabled verandah over a timber deck",
+    text: "A family owned South Australian business. We design and build pergolas, verandahs, decks and carports, and supply the timber for those who would rather build it themselves.", cta: "What we build", href: "/products" },
+  { tab: "Boral hardwood", kicker: "Hardwood decking", title: "Decks in Australian hardwood", img: "decking", alt: "A blackbutt deck with a glass balustrade, looking out to sea", pos: "50% 70%",
+    text: "Jarrah, blackbutt, spotted gum, merbau and karri, including Boral's 135 × 32 commercial boards. Built by us, or supplied as a DIY kit.", cta: "Decking", href: "/products#decking" },
+  { tab: "Cedar Sales", kicker: "Western red cedar", title: "Cedar lining and cladding", img: "cedar", alt: "A ceiling lined in western red cedar boards", pos: "50% 40%",
+    text: "Western red cedar from Cedar Sales for ceilings, walls and screens, including the Blackwash Expresswood finish.", cta: "Timber and supplies", href: "/products#supplies" },
+  { tab: "Modwood", kicker: "Composite decking", title: "Composite decks that keep their colour", img: "modwood", alt: "A Modwood composite deck with a glass balustrade", pos: "50% 60%",
+    text: "Modwood, Urbanline, Inex and TimberTech composite boards, for a deck that won't need oiling.", cta: "Decking", href: "/products#decking" },
+  { tab: "Design Pine", kicker: "Pergola timber", title: "Design Pine pergolas", img: "design-pine", alt: "A large white Design Pine pergola on a rooftop", pos: "50% 30%",
+    text: "Pre-primed Design Pine and laminated merbau for pergola frames, painted in our spray booth before they go up.", cta: "Pergolas", href: "/products#pergolas" },
+];
+
+// The row of photos under the hero.
+const tiles = [
+  ["Timber and supplies", "/products#supplies", "yard", "The Bettawood yard on South Road, Glandore"],
+  ["Carports", "/products#carports", "carports", "A gabled carport beside a brick house"],
+  ["Decking", "/products#decking", "decking", "A hardwood deck under a gabled verandah"],
+  ["Pergolas", "/products#pergolas", "pergolas", "A timber pergola with a clear roof"],
+  ["Fencing", "/products#fencing", "fencing", "A painted picket fence behind a new garden"],
+];
+
 export default {
   title: "Bettawood | Pergolas, Verandahs, Decks and Outdoor Timber, Adelaide",
   description: "Family owned Adelaide designers and builders of pergolas, verandahs, decks, carports and fencing, and suppliers of outdoor timber. Glandore display yard. Ask for a quote.",
@@ -22,25 +45,49 @@ export default {
   preload: `<link rel="preload" as="image" href="/images/hero-wide.webp" media="(min-width: 700px)">
 <link rel="preload" as="image" href="/images/hero-tall.webp" media="(max-width: 699px)">`,
   body: `
-<section class="hero" data-hero>
-  <picture class="hero__photo" data-hero-photo>
-    <source media="(max-width: 699px)" srcset="/images/hero-tall.webp" width="1000" height="1600">
-    <img src="/images/hero-wide.webp" alt="A gabled verandah over a timber deck" width="1920" height="1200" fetchpriority="high">
-  </picture>
+<section class="hero hero--slides" data-hero data-slides>
+  <div class="hero__slides">
+    ${slides.map((sl, i) => `
+    <figure class="slide${i === 0 ? " is-on" : ""}" data-slide aria-hidden="${i === 0 ? "false" : "true"}">
+      ${i === 0
+        ? `<picture class="hero__photo slide__photo" data-hero-photo>
+        <source media="(max-width: 699px)" srcset="/images/hero-tall.webp" width="1000" height="1600">
+        <img src="/images/hero-wide.webp" alt="${esc(sl.alt)}" width="1920" height="1200" fetchpriority="high">
+      </picture>`
+        : `<div class="slide__photo"><img src="/images/slides/${sl.img}.webp" alt="${esc(sl.alt)}" width="1920" height="1072" loading="lazy" decoding="async" style="object-position:${sl.pos || "50% 50%"}"></div>`}
+    </figure>`).join("")}
+  </div>
   <div class="hero__planks" aria-hidden="true">${"<i></i>".repeat(9)}</div>
   <div class="wrap hero__in">
-    <p class="kicker kicker--light"><i class="dot"></i>708 South Road, Glandore <span class="open" data-open-now></span></p>
-    <h1 class="h-mega" data-split>Pergolas, decks and the timber to build them</h1>
-    <div class="hero__row">
-      <p class="hero__lede">Bettawood is a family owned South Australian business. We design and build pergolas, verandahs, decks and carports, and supply the outdoor timber for those who would rather build it themselves.</p>
-      <div class="hero__cta">
-        ${btn("Get a quote", "/contact#quote", "light")}
-        ${btn("What we build", "/products", "line-light")}
-      </div>
+    <h1 class="kicker kicker--light"><i class="dot"></i>Bettawood, Glandore · outdoor timber &amp; building <span class="open" data-open-now></span></h1>
+    <div class="hero__copy" aria-live="polite">
+      ${slides.map((sl, i) => `
+      <div class="slide__copy${i === 0 ? " is-on" : ""}" data-slide-copy${i === 0 ? "" : " hidden"}>
+        <p class="slide__k mono">${sl.kicker}</p>
+        <p class="h-mega"${i === 0 ? " data-split" : ""}>${sl.title}</p>
+        <div class="hero__row">
+          <p class="hero__lede">${sl.text}</p>
+          <div class="hero__cta">
+            ${btn(sl.cta, sl.href, "light")}
+            ${btn("Get a quote", "/contact#quote", "line-light")}
+          </div>
+        </div>
+      </div>`).join("")}
     </div>
   </div>
-  <p class="hero__cap">A verandah and deck, built by our team</p>
-  ${ruler()}
+  <div class="hero__tabs" role="tablist" aria-label="Featured">
+    ${slides.map((sl, i) => `<button type="button" role="tab" class="htab" aria-selected="${i === 0}" data-slide-tab><span class="mono">0${i + 1}</span>${sl.tab}<i class="htab__bar"></i></button>`).join("")}
+  </div>
+</section>
+
+<section class="tiles" aria-label="What we do">
+  <div class="wrap tiles__in">
+    ${tiles.map(([name, href, file, alt]) => `
+    <a class="tile" href="${href}" data-reveal>
+      <span class="tile__pic">${img(`tiles/${file}`, alt, { w: 720, h: 900 })}</span>
+      <span class="tile__name">${name} ${arrow}</span>
+    </a>`).join("")}
+  </div>
 </section>
 
 <section class="band band--ink rack" id="species">

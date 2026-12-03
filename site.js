@@ -99,6 +99,56 @@
   matchMedia("(min-width: 1101px)").addEventListener("change", (e) => e.matches && setMenu(false));
 
   // Hero: the photo and the ruler drift as the page leaves.
+
+  /* ---------- Homepage hero slides: tabs along the bottom, one slide every 7 seconds ---------- */
+  const slider = $("[data-slides]");
+  if (slider) {
+    const slides = $$("[data-slide]", slider), copies = $$("[data-slide-copy]", slider), tabs = $$("[data-slide-tab]", slider);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DUR = 7000;
+    let cur = 0, t0 = performance.now(), held = false, seen = true, auto = !still;
+    const clearBar = (t) => t.style.setProperty("--p", "");
+    const show = (n, focus) => {
+      if (n === cur) return;
+      slides[cur].classList.remove("is-on"); slides[cur].setAttribute("aria-hidden", "true");
+      copies[cur].classList.remove("is-on", "is-in"); copies[cur].hidden = true;
+      tabs[cur].setAttribute("aria-selected", "false"); tabs[cur].tabIndex = -1; clearBar(tabs[cur]);
+      cur = n;
+      slides[cur].classList.add("is-on"); slides[cur].setAttribute("aria-hidden", "false");
+      copies[cur].hidden = false; copies[cur].classList.add("is-on", "is-in");
+      tabs[cur].setAttribute("aria-selected", "true"); tabs[cur].tabIndex = 0;
+      if (focus) tabs[cur].focus();
+      const bar = tabs[cur].parentElement;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: tabs[cur].offsetLeft - 16, behavior: "smooth" });
+      t0 = performance.now();
+    };
+    tabs.forEach((b, i) => {
+      b.tabIndex = i === 0 ? 0 : -1;
+      b.addEventListener("click", () => { auto = false; tabs.forEach(clearBar); show(i); });
+      b.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault(); auto = false; tabs.forEach(clearBar); show((cur + d + tabs.length) % tabs.length, true);
+      });
+    });
+    slider.addEventListener("pointerenter", () => { held = true; });
+    slider.addEventListener("pointerleave", () => { held = false; });
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(slider);
+    // Load the other slides once the page has settled, so each is ready before its turn.
+    (window.requestIdleCallback || setTimeout)(() => $$("img[loading=lazy]", slider).forEach((im) => { im.loading = "eager"; }), { timeout: 3000 });
+    let last = performance.now();
+    const tick = (now) => {
+      if (!auto) return;
+      if (held || !seen || document.hidden) t0 += now - last;
+      last = now;
+      const p = Math.min(1, (now - t0) / DUR);
+      tabs[cur].style.setProperty("--p", p.toFixed(4));
+      if (p >= 1) show((cur + 1) % slides.length);
+      requestAnimationFrame(tick);
+    };
+    if (auto) requestAnimationFrame(tick);
+  }
+
   const hero = $("[data-hero]");
   if (hero) onScrollFrame(() => {
     const p = clamp(scrollY / innerHeight);
