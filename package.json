@@ -1,0 +1,6 @@
+{
+  "name": "bettawood",
+  "private": true,
+  "type": "module",
+  "scripts": { "pages": "node build.mjs", "dev": "node build.mjs && node serve.mjs" }
+}

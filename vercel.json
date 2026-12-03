@@ -1,0 +1,96 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "functions": {
+    "api/enquiry.js": {
+      "maxDuration": 15
+    }
+  },
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.php/index/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact-us/get-a-quote2",
+      "destination": "/contact#quote",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/index/testimonials",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/timber-sales-service",
+      "destination": "/products#supplies",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/timber-sales-service/:path*",
+      "destination": "/products#supplies",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/building/pergolas-verandas-gazebos-blinds",
+      "destination": "/products#pergolas",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/building/carports",
+      "destination": "/products#carports",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/building/decking-steps",
+      "destination": "/products#decking",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/building/fencing-balustrades",
+      "destination": "/products#fencing",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/products/:slug",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/trade-accounts",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
