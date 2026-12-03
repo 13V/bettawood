@@ -1,6 +1,6 @@
 import { site, categories, species, reviews, catalogues, services, brands } from "../data.mjs";
 import { esc, arrow, btn, img, quoteSection } from "../ui.mjs";
-import { drawings, bench, ruler } from "../draw.mjs";
+import { drawings, ruler } from "../draw.mjs";
 
 const work = [
   ["A gabled verandah over a timber deck", "Verandahs"],
@@ -13,14 +13,6 @@ const work = [
   ["A painted picket fence", "Fencing"],
   ["A pergola with a timber screen", "Pergolas"],
   ["A deck wrapped in horizontal boards", "Decking"],
-];
-
-const steps = [
-  ["Sawn", "A hardwood decking board starts as sawn timber: jarrah, blackbutt, merbau, spotted gum or karri."],
-  ["Dressed", "Planed square to a true size, here a 90 × 19 mm decking board."],
-  ["Profiled", "Machined with eased edges, so it is comfortable underfoot."],
-  ["Oiled", "A coat of oil brings out the colour and slows weathering. We use Lanotec and Intergrain."],
-  ["Laid", "Fixed over a treated pine substructure, board after board, with a gap for drainage."],
 ];
 
 export default {
@@ -117,21 +109,6 @@ export default {
       <li data-rule data-reveal><a href="/contact#quote"><span><strong>${t}</strong><br>${d}</span><span></span>${arrow}</a></li>`).join("")}
     </ul>
     <p class="mono">We build with ${brands.join(" · ")}</p>
-  </div>
-</section>
-
-<section class="bench band--ink" id="bench" data-bench>
-  <div class="bench__pin">
-    <div class="wrap bench__in">
-      <div class="bench__head">
-        <h2 class="h-lg" data-split>One board, start to deck</h2>
-        <p class="mono bench__count" data-bench-count>01 / 05</p>
-      </div>
-      <div class="bench__stage">${bench}</div>
-      <ol class="bench__steps">
-        ${steps.map(([t, d], i) => `<li${i === 2 ? ` class="is-on"` : ""} data-bench-step><span class="mono">${String(i + 1).padStart(2, "0")}</span><h3>${t}</h3><p>${d}</p></li>`).join("")}
-      </ol>
-    </div>
   </div>
 </section>
 

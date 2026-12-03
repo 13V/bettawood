@@ -1,6 +1,5 @@
 import { site } from "../data.mjs";
 import { btn, photo, pageHead, quoteSection } from "../ui.mjs";
-import { bench } from "../draw.mjs";
 
 export default {
   title: "About Bettawood | Family Owned Outdoor Timber and Building, Adelaide",
@@ -27,14 +26,6 @@ ${pageHead({ kicker: "About Bettawood", title: "Timber is our passion", lede: "B
         <p>We design on site, with 3D drawings on request so you can see the job before it is built, and we prepare and lodge the council application. We are HIA members.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band band--ink">
-  <div class="wrap bench__in">
-    <div class="bench__head"><h2 class="h-lg" data-split>Sawn, dressed, profiled, oiled</h2></div>
-    <div class="bench__stage">${bench}</div>
-    <p class="lede">A hardwood decking board, end on. We build decks in jarrah, blackbutt, merbau, spotted gum and karri, in Ironash treated Victorian ash and in composites, and we supply the same boards as DIY kits, cut and packed.</p>
   </div>
 </section>
 
