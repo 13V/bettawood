@@ -31,26 +31,71 @@ const ico = {
   mail: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`,
 };
-const interests = [...categories.map((c) => c.name), "DIY kit", "Trade account", "Something else"];
+const builds = [
+  ["pergolas", "Pergola or verandah"],
+  ["carports", "Carport"],
+  ["decking", "Deck"],
+  ["stairs", "Stairs or balustrade"],
+  ["fencing", "Fence or screen"],
+  ["supplies", "Timber and supplies"],
+];
+const chips = (name, label, opts) => `
+    <div class="qf-field">
+      <span class="qf-label" id="qf-${name}">${label}</span>
+      <div class="pick__opts" role="radiogroup" aria-labelledby="qf-${name}">
+        ${opts.map((o) => `<label class="pick__opt"><input type="radio" name="${name}" value="${esc(o)}"><span>${o}</span></label>`).join("")}
+      </div>
+    </div>`;
+const next = `<i class="btn__cell">${arrow}</i>`;
+const back = `<button class="qf-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
 
+// The quote form: three short steps. Tap what you're building, tap a few answers, then leave a name and number.
 export const quoteForm = (source) => `
-<form class="form" data-enquiry data-source="${source}" novalidate>
-  <fieldset class="pick">
-    <legend>What are you after?</legend>
-    <div class="pick__opts">
-      ${interests.map((n) => `<label class="pick__opt"><input type="radio" name="interest" value="${esc(n)}"><span>${n}</span></label>`).join("")}
+<form class="form qf" data-enquiry data-source="${source}" novalidate>
+  <div class="qf-prog" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+  <p class="qf-count mono" data-step-label aria-live="polite">Step 1 of 3</p>
+
+  <fieldset class="qf-step" data-step="1">
+    <legend>What are you building?</legend>
+    <p class="qf-hint">Tap as many as you like.</p>
+    <div class="qf-tiles">
+      ${builds.map(([s, n]) => `<label class="qf-tile"><input type="checkbox" name="interest" value="${esc(categories.find((c) => c.slug === s).name)}"><img src="/images/pick/${s}.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>${n}</span><i aria-hidden="true"></i></label>`).join("")}
     </div>
+    <p class="qf-err" role="alert" data-error hidden>Tap at least one to keep going.</p>
+    <div class="qf-acts"><button class="btn btn--primary btn--block" type="button" data-next><span>Next</span>${next}</button></div>
   </fieldset>
-  <div class="form__row">
-    <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
-    <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-  </div>
-  <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-  <label class="field"><span>The job</span><textarea name="message" rows="4" placeholder="What you're building, rough sizes, or the timber and quantities you need." required></textarea></label>
-  <label class="field field--hp" aria-hidden="true"><span>Company website</span><input name="website" tabindex="-1" autocomplete="off"></label>
-  <div class="form__foot">
-    <button class="btn btn--primary btn--block" type="submit"><span>Send it to Bettawood</span><i class="btn__cell">${arrow}</i></button>
+
+  <fieldset class="qf-step" data-step="2" hidden>
+    <legend>A bit about the job</legend>
+    ${chips("help", "Who's building it?", ["Supply and build", "Supply only (DIY)", "Not sure yet"])}
+    ${chips("size", "Roughly how big?", ["Small", "Medium", "Large", "Not sure"])}
+    <div class="form__row">
+      <label class="field"><span>Suburb</span><input name="suburb" autocomplete="address-level2" placeholder="e.g. Glandore" required></label>
+      ${`<div class="qf-field qf-field--when">${chips("when", "When?", ["ASAP", "Next few months", "Just pricing"]).trim().replace(/^<div class="qf-field">|<\/div>$/g, "")}</div>`}
+    </div>
+    <p class="qf-err" role="alert" data-error hidden>Add your suburb so we can price it.</p>
+    <div class="qf-acts">${back}<button class="btn btn--primary" type="button" data-next><span>Next</span>${next}</button></div>
+  </fieldset>
+
+  <fieldset class="qf-step" data-step="3" hidden>
+    <legend>Where should we send your quote?</legend>
+    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+    <div class="form__row">
+      <label class="field"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required></label>
+      <label class="field"><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label>
+    </div>
+    <label class="field"><span>Anything else? <small>(optional)</small></span><textarea name="message" rows="2" placeholder="Sizes, timber, a plan you have, best time to call"></textarea></label>
+    <label class="field field--hp" aria-hidden="true"><span>Company website</span><input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="qf-err" role="alert" data-error hidden>Add your name and a number we can call.</p>
+    <div class="qf-acts">${back}<button class="btn btn--primary" type="submit"><span>Get my quote</span>${next}</button></div>
     <p class="form__note">Answered in trading hours. Or ring <a href="${site.phoneHref}">${site.phone}</a>.</p>
+  </fieldset>
+
+  <div class="qf-done" data-done hidden tabindex="-1">
+    <span class="qf-done__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>Thanks<span data-done-name></span>.</h3>
+    <p>Your enquiry is with the yard. We'll be in touch in trading hours.</p>
+    <p>Need us sooner? Ring <a href="${site.phoneHref}">${site.phone}</a>.</p>
   </div>
   <p class="form__status" role="status" aria-live="polite" data-status></p>
 </form>`;
@@ -62,7 +107,7 @@ export const quoteSection = (source) => `
   <div class="wrap quote__in">
     <div class="quote__copy">
       <p class="kicker kicker--light"><i class="dot"></i>Get a quote</p>
-      <h2 class="h-xl" data-split>What are you building?</h2>
+      <h2 class="h-xl" data-split>Let's price your job.</h2>
       <p class="lede">Send a rough size and what you have in mind, or a list of timber. You'll hear back from someone who builds them.</p>
       <ol class="steps">
         <li><span class="mono">01</span><strong>Tell us the job</strong><span>A few lines, a sketch or a timber list.</span></li>
@@ -76,7 +121,7 @@ export const quoteSection = (source) => `
       </div>
     </div>
     <div class="qcard" data-reveal>
-      <div class="qcard__head"><h3>Quote request</h3><p>Bettawood · ${site.suburb}</p></div>
+      <div class="qcard__head"><h3>Free quote</h3><p>About a minute</p></div>
       ${quoteForm(source)}
     </div>
   </div>

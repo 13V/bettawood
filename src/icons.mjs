@@ -20,22 +20,21 @@ const fill = (d, color = "var(--red)", op = 1) => `<path class="acc-fill" fill="
 
 // 1. Design: a pergola in isometric wireframe, a pencil laid beside it
 const design = (() => {
-  const P = iso([44, 64], [28, -14], [-28, -14]);       // (along, across, height)
-  const H = 30;
+  const P = iso([32, 67], [34, -17], [-22, -11]);       // (along, across, height)
+  const H = 33;
   const feet = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)];
   const tops = [P(0, 0, H), P(1, 0, H), P(1, 1, H), P(0, 1, H)];
   let rafters = "";
-  for (const t of [0.2, 0.4, 0.6, 0.8]) rafters += M([P(t, 0, H), P(t, 1, H)]);
+  for (const t of [0.1, 0.25, 0.4, 0.55, 0.7, 0.85]) rafters += M([P(t, -0.3, H + 4), P(t, 1.3, H + 4)]) + M([P(t, 0, H), P(t, 0, H + 4)]) + M([P(t, 1, H), P(t, 1, H + 4)]);
   // pencil: tip at T, running up and to the right
-  const T = [78, 58], u = [0.388, -0.922], n = [0.922, 0.388], w = 2.6;
+  const T = [80, 60], u = [0.388, -0.922], n = [0.922, 0.388], w = 2.6;
   const at = (d, s) => [T[0] + u[0] * d + n[0] * s, T[1] + u[1] * d + n[1] * s];
   return svg("design",
-    fine(Z(feet)) +                                                   // footprint on the ground
     p(M([feet[0], tops[0]]) + M([feet[1], tops[1]]) + M([feet[3], tops[3]])) +
     fine(M([feet[2], tops[2]])) +                                     // back post, behind
     p(Z(tops)) +
     fine(rafters) +
-    fine(M([P(0.5, 0, 0), P(0.5, 0, 6)]) + M([P(0, 0.5, 0), P(0, 0.5, 6)])) + // little base plates
+    fine(feet.filter((_, i) => i !== 2).map((f) => M([[f[0] - 4, f[1]], [f[0] + 4, f[1]]])).join("")) +
     p(Z([at(7, -w), at(7, w), at(34, w), at(34, -w)]) + M([at(0, 0), at(7, -w)]) + M([at(0, 0), at(7, w)])) +
     fine(M([at(9, 0), at(34, 0)])) +
     fill(Z([at(34, -w), at(34, w), at(39, w), at(39, -w)]), "var(--red)") +
@@ -59,31 +58,31 @@ const council = svg("council",
 
 // 3. Building: a deck frame, joists, three posts, boards going down and one on its way
 const building = (() => {
-  const P = iso([40, 50], [36, -18], [-28, -18]);        // u runs to the right, v back and to the left
+  const P = iso([36, 47], [42, -21], [-26, -16]);        // u runs to the right, v back and to the left
   const frame = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)];
   const dn = (a, h) => [a[0], a[1] + h];
   let joists = "";
-  for (const t of [0.25, 0.5, 0.75]) joists += M([P(t, 0.44), P(t, 1)]);
+  for (const t of [0.25, 0.5, 0.75]) joists += M([P(t, 0.4), P(t, 1)]);
   const board = (v0, v1, h) => Z([P(0, v0, h), P(1, v0, h), P(1, v1, h), P(0, v1, h)]);
-  const post = (a) => M([[a[0] - 2, a[1] + 5], [a[0] - 2, a[1] + 17]]) + M([[a[0] + 2, a[1] + 5], [a[0] + 2, a[1] + 17]]);
-  const foot = (a) => M([[a[0] - 5, a[1] + 17], [a[0] + 5, a[1] + 17]]);
-  const l0 = P(0, 0.44, 15), l1 = P(1, 0.44, 15);
+  const post = (a) => M([[a[0] - 2, a[1] + 7], [a[0] - 2, a[1] + 21]]) + M([[a[0] + 2, a[1] + 7], [a[0] + 2, a[1] + 21]]);
+  const foot = (a) => M([[a[0] - 5, a[1] + 21], [a[0] + 5, a[1] + 21]]);
+  
   return svg("building",
-    p(Z(frame)) + p(M([frame[0], dn(frame[0], 5)]) + M([frame[1], dn(frame[1], 5)]) + M([frame[3], dn(frame[3], 5)]) +
-      M([dn(frame[3], 5), dn(frame[0], 5), dn(frame[1], 5)])) +
+    p(Z(frame)) + p(M([frame[0], dn(frame[0], 7)]) + M([frame[1], dn(frame[1], 7)]) + M([frame[3], dn(frame[3], 7)]) +
+      M([dn(frame[3], 7), dn(frame[0], 7), dn(frame[1], 7)])) +
     fine(joists) +
     p(post(frame[0]) + post(frame[1]) + post(frame[3])) + fine(foot(frame[0]) + foot(frame[1]) + foot(frame[3])) +
-    p(board(0, 0.19, 2)) + p(board(0.225, 0.415, 2)) +
+    p(board(0, 0.16, 2)) + p(board(0.2, 0.36, 2)) +
     fine(M([P(0, 0, 2), P(0, 0, 0)]) + M([P(1, 0, 2), P(1, 0, 0)])) +
     // the board being lowered, with its drop lines
-    fill(board(0.5, 0.69, 16), "var(--red)", 0.14) + acc(board(0.5, 0.69, 16)) +
-    fine(M([P(0, 0.5, 15), P(0, 0.5, 4)]) + M([P(1, 0.5, 15), P(1, 0.5, 4)]) + M([P(1, 0.5, 4), [P(1, 0.5, 4)[0] - 1.6, P(1, 0.5, 4)[1] - 2.6]]) + M([P(1, 0.5, 4), [P(1, 0.5, 4)[0] + 1.6, P(1, 0.5, 4)[1] - 2.6]])));
+    fill(board(0.46, 0.62, 20), "var(--red)", 0.14) + acc(board(0.46, 0.62, 20)) +
+    fine(M([P(0, 0.46, 19), P(0, 0.46, 5)]) + M([P(1, 0.46, 19), P(1, 0.46, 5)]) + M([P(1, 0.46, 5), [P(1, 0.46, 5)[0] - 1.6, P(1, 0.46, 5)[1] - 2.6]]) + M([P(1, 0.46, 5), [P(1, 0.46, 5)[0] + 1.6, P(1, 0.46, 5)[1] - 2.6]])));
 })();
 
 // 4. DIY kits: a flat-pack bundle of boards, strapped, with a tag
 const kits = (() => {
-  const P = iso([22, 62], [50, -29], [-14, -8]);          // length to the right, width back, height as h
-  const Hh = 19;
+  const P = iso([18, 64], [56, -32], [-17, -9.5]);          // length to the right, width back, height as h
+  const Hh = 22;
   const A = P(0, 0), B = P(1, 0), C = P(1, 1), D = P(0, 1);
   const up = (a, h = Hh) => [a[0], a[1] - h];
   let lines = "";
@@ -96,7 +95,7 @@ const kits = (() => {
     return M([P(a, 0, 0), P(a, 0, Hh), P(a, 1, Hh)]) + M([P(a + w, 0, 0), P(a + w, 0, Hh), P(a + w, 1, Hh)]);
   };
   const s0 = P(0.3, 0, Hh * 0.55);
-  const tag = [[s0[0] + 3, s0[1] + 4], [s0[0] + 11, s0[1] + 2], [s0[0] + 13, s0[1] + 13], [s0[0] + 5, s0[1] + 15]];
+  const tag = [[s0[0] + 3, s0[1] + 5], [s0[0] + 15, s0[1] + 3], [s0[0] + 18, s0[1] + 19], [s0[0] + 6, s0[1] + 21]];
   const mid = (a, b, t = 0.5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const hole = mid(tag[0], tag[1], 0.5);
   return svg("kits",

@@ -415,24 +415,59 @@
     if (pick) pick.checked = true;
   });
 
-  /* ---------- Enquiry form: "thanks" only after the server confirms it has the enquiry ---------- */
+  /* ---------- Enquiry form: three click-through steps; "thanks" only after the server confirms it has the enquiry ---------- */
   $$("[data-enquiry]").forEach((form) => {
     const status = $("[data-status]", form);
+    const steps = $$("[data-step]", form), bars = $$(".qf-prog span", form), label = $("[data-step-label]", form);
+    const done = $("[data-done]", form);
     const button = $('button[type="submit"]', form);
-    const label = button.innerHTML;
-    const say = (text, ok) => { status.textContent = text; status.classList.toggle("is-ok", !!ok); };
+    const btnHTML = button.innerHTML;
+    const say = (text) => { status.textContent = text; };
+    let at = 0;
+    const go = (n) => {
+      steps[at].hidden = true;
+      at = n;
+      steps[at].hidden = false;
+      bars.forEach((b, i) => b.classList.toggle("is-on", i <= at));
+      if (label) label.textContent = `Step ${at + 1} of ${steps.length}`;
+      const first = $("input:not([type=hidden]), textarea", steps[at]);
+      form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (first && at > 0 && !matchMedia("(pointer: coarse)").matches) first.focus({ preventScroll: true });
+    };
+    // Each step checks its own answers before moving on.
+    const ok = (step) => {
+      const err = $("[data-error]", step);
+      let bad = false;
+      if (step.dataset.step === "1") bad = !$$('input[name="interest"]:checked', step).length;
+      let firstBad = null;
+      $$("[required], input[type=email]", step).forEach((el) => {
+        const wrong = el.required ? !el.value.trim() || !el.checkValidity() : !el.checkValidity();
+        el.closest(".field").classList.toggle("is-invalid", wrong);
+        el.setAttribute("aria-invalid", String(wrong));
+        if (wrong && !firstBad) firstBad = el;
+      });
+      if (firstBad) { bad = true; firstBad.focus(); }
+      if (err) err.hidden = !bad;
+      return !bad;
+    };
+    form.addEventListener("click", (e) => {
+      if (e.target.closest("[data-next]") && ok(steps[at])) go(at + 1);
+      if (e.target.closest("[data-back]") && at > 0) go(at - 1);
+    });
+    form.addEventListener("change", (e) => { const err = $("[data-error]", steps[at]); if (err && e.target.name === "interest") err.hidden = true; });
+    form.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.tagName === "INPUT" && at < steps.length - 1) { e.preventDefault(); if (ok(steps[at])) go(at + 1); }
+    });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       say("");
-      let firstBad = null;
-      $$("[required]", form).forEach((el) => {
-        const bad = !el.value.trim() || !el.checkValidity();
-        el.closest(".field").classList.toggle("is-invalid", bad);
-        el.setAttribute("aria-invalid", String(bad));
-        if (bad && !firstBad) firstBad = el;
-      });
-      if (firstBad) { say("We need your name, phone, a valid email and a line about the job."); firstBad.focus(); return; }
-      const data = Object.fromEntries(new FormData(form));
+      if (at < steps.length - 1) { if (ok(steps[at])) go(at + 1); return; }
+      if (!ok(steps[at])) return;
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd);
+      data.interest = fd.getAll("interest").join(", ");
+      const lines = [["Building", data.interest], ["Who builds it", data.help], ["Size", data.size], ["Suburb", data.suburb], ["When", data.when]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+      data.message = [lines.join("\n"), data.message].filter(Boolean).join("\n\n");
       data.source = form.dataset.source;
       data.page = location.pathname;
       button.disabled = true;
@@ -440,13 +475,18 @@
       try {
         const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
         if (!res.ok) throw new Error(String(res.status));
+        const name = (data.name || "").trim().split(/\s+/)[0];
+        $("[data-done-name]", form).textContent = name ? `, ${name}` : "";
+        steps.forEach((s) => { s.hidden = true; });
+        $$(".qf-prog, [data-step-label]", form).forEach((el) => { el.hidden = true; });
+        done.hidden = false;
+        done.focus({ preventScroll: true });
         form.reset();
-        say("Got it. Your enquiry is with the yard and we'll reply in trading hours.", true);
       } catch {
         say("That didn't send. Please ring (08) 8297 8844 or email info@bettawood.com.au and we'll sort it out.");
       } finally {
         button.disabled = false;
-        button.innerHTML = label;
+        button.innerHTML = btnHTML;
       }
     });
   });

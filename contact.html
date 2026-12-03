@@ -15,6 +15,7 @@
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/svc.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://www.bettawood.com.au/#business","name":"Bettawood (Outdoor Timber & Building Supplies)","url":"https://www.bettawood.com.au","telephone":"+61882978844","email":"info@bettawood.com.au","image":"https://www.bettawood.com.au/images/og.jpg","address":{"@type":"PostalAddress","streetAddress":"708 South Road","addressLocality":"Glandore","addressRegion":"SA","postalCode":"5037","addressCountry":"AU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"07:30","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"07:30","closes":"16:00"}]}</script>
 </head>
@@ -73,25 +74,70 @@
     <p>Saturday trading stopped on 10 May 2025.</p>
   </div>
   <div class="qcard">
-    <div class="qcard__head"><h3>Quote request</h3><p>Bettawood · Glandore</p></div>
+    <div class="qcard__head"><h3>Free quote</h3><p>About a minute</p></div>
     
-<form class="form" data-enquiry data-source="contact" novalidate>
-  <fieldset class="pick">
-    <legend>What are you after?</legend>
-    <div class="pick__opts">
-      <label class="pick__opt"><input type="radio" name="interest" value="Pergolas and verandahs"><span>Pergolas and verandahs</span></label><label class="pick__opt"><input type="radio" name="interest" value="Carports"><span>Carports</span></label><label class="pick__opt"><input type="radio" name="interest" value="Decking"><span>Decking</span></label><label class="pick__opt"><input type="radio" name="interest" value="Balustrades and stairs"><span>Balustrades and stairs</span></label><label class="pick__opt"><input type="radio" name="interest" value="Fencing and screening"><span>Fencing and screening</span></label><label class="pick__opt"><input type="radio" name="interest" value="Timber and building supplies"><span>Timber and building supplies</span></label><label class="pick__opt"><input type="radio" name="interest" value="DIY kit"><span>DIY kit</span></label><label class="pick__opt"><input type="radio" name="interest" value="Trade account"><span>Trade account</span></label><label class="pick__opt"><input type="radio" name="interest" value="Something else"><span>Something else</span></label>
+<form class="form qf" data-enquiry data-source="contact" novalidate>
+  <div class="qf-prog" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
+  <p class="qf-count mono" data-step-label aria-live="polite">Step 1 of 3</p>
+
+  <fieldset class="qf-step" data-step="1">
+    <legend>What are you building?</legend>
+    <p class="qf-hint">Tap as many as you like.</p>
+    <div class="qf-tiles">
+      <label class="qf-tile"><input type="checkbox" name="interest" value="Pergolas and verandahs"><img src="/images/pick/pergolas.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Pergola or verandah</span><i aria-hidden="true"></i></label><label class="qf-tile"><input type="checkbox" name="interest" value="Carports"><img src="/images/pick/carports.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Carport</span><i aria-hidden="true"></i></label><label class="qf-tile"><input type="checkbox" name="interest" value="Decking"><img src="/images/pick/decking.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Deck</span><i aria-hidden="true"></i></label><label class="qf-tile"><input type="checkbox" name="interest" value="Balustrades and stairs"><img src="/images/pick/stairs.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Stairs or balustrade</span><i aria-hidden="true"></i></label><label class="qf-tile"><input type="checkbox" name="interest" value="Fencing and screening"><img src="/images/pick/fencing.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Fence or screen</span><i aria-hidden="true"></i></label><label class="qf-tile"><input type="checkbox" name="interest" value="Timber and building supplies"><img src="/images/pick/supplies.webp" alt="" width="360" height="270" loading="lazy" decoding="async"><span>Timber and supplies</span><i aria-hidden="true"></i></label>
     </div>
+    <p class="qf-err" role="alert" data-error hidden>Tap at least one to keep going.</p>
+    <div class="qf-acts"><button class="btn btn--primary btn--block" type="button" data-next><span>Next</span><i class="btn__cell"><svg class="i-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></button></div>
   </fieldset>
-  <div class="form__row">
-    <label class="field"><span>Name</span><input name="name" autocomplete="name" required></label>
-    <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-  </div>
-  <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-  <label class="field"><span>The job</span><textarea name="message" rows="4" placeholder="What you're building, rough sizes, or the timber and quantities you need." required></textarea></label>
-  <label class="field field--hp" aria-hidden="true"><span>Company website</span><input name="website" tabindex="-1" autocomplete="off"></label>
-  <div class="form__foot">
-    <button class="btn btn--primary btn--block" type="submit"><span>Send it to Bettawood</span><i class="btn__cell"><svg class="i-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></button>
+
+  <fieldset class="qf-step" data-step="2" hidden>
+    <legend>A bit about the job</legend>
+    
+    <div class="qf-field">
+      <span class="qf-label" id="qf-help">Who's building it?</span>
+      <div class="pick__opts" role="radiogroup" aria-labelledby="qf-help">
+        <label class="pick__opt"><input type="radio" name="help" value="Supply and build"><span>Supply and build</span></label><label class="pick__opt"><input type="radio" name="help" value="Supply only (DIY)"><span>Supply only (DIY)</span></label><label class="pick__opt"><input type="radio" name="help" value="Not sure yet"><span>Not sure yet</span></label>
+      </div>
+    </div>
+    
+    <div class="qf-field">
+      <span class="qf-label" id="qf-size">Roughly how big?</span>
+      <div class="pick__opts" role="radiogroup" aria-labelledby="qf-size">
+        <label class="pick__opt"><input type="radio" name="size" value="Small"><span>Small</span></label><label class="pick__opt"><input type="radio" name="size" value="Medium"><span>Medium</span></label><label class="pick__opt"><input type="radio" name="size" value="Large"><span>Large</span></label><label class="pick__opt"><input type="radio" name="size" value="Not sure"><span>Not sure</span></label>
+      </div>
+    </div>
+    <div class="form__row">
+      <label class="field"><span>Suburb</span><input name="suburb" autocomplete="address-level2" placeholder="e.g. Glandore" required></label>
+      <div class="qf-field qf-field--when">
+      <span class="qf-label" id="qf-when">When?</span>
+      <div class="pick__opts" role="radiogroup" aria-labelledby="qf-when">
+        <label class="pick__opt"><input type="radio" name="when" value="ASAP"><span>ASAP</span></label><label class="pick__opt"><input type="radio" name="when" value="Next few months"><span>Next few months</span></label><label class="pick__opt"><input type="radio" name="when" value="Just pricing"><span>Just pricing</span></label>
+      </div>
+    </div>
+    </div>
+    <p class="qf-err" role="alert" data-error hidden>Add your suburb so we can price it.</p>
+    <div class="qf-acts"><button class="qf-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn btn--primary" type="button" data-next><span>Next</span><i class="btn__cell"><svg class="i-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></button></div>
+  </fieldset>
+
+  <fieldset class="qf-step" data-step="3" hidden>
+    <legend>Where should we send your quote?</legend>
+    <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+    <div class="form__row">
+      <label class="field"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required></label>
+      <label class="field"><span>Email <small>(optional)</small></span><input name="email" type="email" autocomplete="email"></label>
+    </div>
+    <label class="field"><span>Anything else? <small>(optional)</small></span><textarea name="message" rows="2" placeholder="Sizes, timber, a plan you have, best time to call"></textarea></label>
+    <label class="field field--hp" aria-hidden="true"><span>Company website</span><input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="qf-err" role="alert" data-error hidden>Add your name and a number we can call.</p>
+    <div class="qf-acts"><button class="qf-back" type="button" data-back aria-label="Back"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn btn--primary" type="submit"><span>Get my quote</span><i class="btn__cell"><svg class="i-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></button></div>
     <p class="form__note">Answered in trading hours. Or ring <a href="tel:+61882978844">(08) 8297 8844</a>.</p>
+  </fieldset>
+
+  <div class="qf-done" data-done hidden tabindex="-1">
+    <span class="qf-done__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3>Thanks<span data-done-name></span>.</h3>
+    <p>Your enquiry is with the yard. We'll be in touch in trading hours.</p>
+    <p>Need us sooner? Ring <a href="tel:+61882978844">(08) 8297 8844</a>.</p>
   </div>
   <p class="form__status" role="status" aria-live="polite" data-status></p>
 </form>

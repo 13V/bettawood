@@ -20,7 +20,7 @@ ${pageHead({ kicker: "Contact", title: "Ring, write or walk in", lede: "A quote,
     <p>Saturday trading stopped on 10 May 2025.</p>
   </div>
   <div class="qcard">
-    <div class="qcard__head"><h3>Quote request</h3><p>Bettawood · Glandore</p></div>
+    <div class="qcard__head"><h3>Free quote</h3><p>About a minute</p></div>
     ${quoteForm("contact")}
   </div>
 </section>

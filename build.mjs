@@ -110,6 +110,7 @@ ${PREVIEW || page.noindex ? `<meta name="robots" content="noindex, nofollow">` :
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 ${page.preload || ""}
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/svc.css">
 <script>document.documentElement.classList.add("js")</script>
 <script type="application/ld+json">${jsonLd()}</script>
 </head>
