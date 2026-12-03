@@ -104,14 +104,14 @@ export const reviews = [
   { name: "Coln and Wendy", where: "Hawthorn", job: "a pergola", quote: "We recently had a pergola erected and supplied by Bettawoods and were extremely happy with the finished product." },
 ];
 
-// Brochures on the current site.
+// Brochures from the current site, now kept in catalogues/<slug>.pdf, with page one in images/catalogues/<slug>.webp.
 export const catalogues = [
-  { name: "Ironash H3 treated hardwood", note: "Product brochure", size: "PDF", href: "https://www.bettawood.com.au/images/media-2017/IronAsh%20Product%20Brochure-min.pdf" },
-  { name: "Stainless steel balustrade systems", note: "Bettawood brochure", size: "PDF", href: "https://www.bettawood.com.au/images/media-2018/Bettawood_Stainless_Steel_Balustrade_Systems_A4_Brochure_2018_optimised2-min.pdf" },
-  { name: "Boral blackbutt decking", note: "Product brochure", size: "PDF", href: "https://www.bettawood.com.au/images/media-aug-2016/Boral_Blackbutt_Decking_Brochure.pdf" },
-  { name: "Big Red heritage fencing", note: "Product brochure", size: "PDF", href: "https://www.bettawood.com.au/images/media-aug-2016/Big_Red_Fencing.compressed.pdf" },
-  { name: "Modwood composite decking", note: "Product brochure", size: "PDF", href: "https://www.bettawood.com.au/images/PDFs_/ModWood-Brochure-2013.compressed.pdf" },
-];
+  { slug: "ironash", name: "Ironash H3 treated hardwood", note: "Australian Sustainable Hardwoods", pages: 5, size: "656 KB", landscape: false },
+  { slug: "balustrade", name: "Stainless steel balustrade systems", note: "Bettawood", pages: 2, size: "300 KB", landscape: false },
+  { slug: "boral-blackbutt", name: "Boral blackbutt decking", note: "Boral Timber", pages: 2, size: "328 KB", landscape: false },
+  { slug: "big-red-fencing", name: "Big Red heritage fencing", note: "Big Red wire and gates", pages: 2, size: "752 KB", landscape: false },
+  { slug: "modwood", name: "Modwood composite decking", note: "Modwood", pages: 6, size: "1.7 MB", landscape: false },
+]
 
 // Brands Bettawood builds with (shown as a list, not logos).
 export const brands = ["Design Pine", "Magna Glulam", "SolarSpan", "Colorbond", "Boral Timber", "Modwood", "Urbanline", "Cedar Sales", "AKD Treated Pine", "Suntuf", "Pro Rig", "Intergrain", "Lanotec", "SPAX", "B&D Doors"];

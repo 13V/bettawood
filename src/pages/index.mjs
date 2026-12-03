@@ -1,5 +1,5 @@
 import { site, categories, species, reviews, catalogues, services, brands } from "../data.mjs";
-import { esc, arrow, btn, img, quoteSection, roomData, roomPromo } from "../ui.mjs";
+import { esc, arrow, btn, img, quoteSection, roomData, roomPromo, servicesGrid, catalogueShelf } from "../ui.mjs";
 import { drawings, ruler } from "../draw.mjs";
 
 const work = [
@@ -160,16 +160,7 @@ ${roomPromo("spotted-gum")}
   </div>
 </section>
 
-<section class="band band--tight cats services" id="services">
-  <div class="wrap cats__in">
-    <h2 class="h-md" data-split>Design, approvals, kits and trade</h2>
-    <ul class="cats__list">
-      ${services.map(([t, d]) => `
-      <li data-rule data-reveal><a href="/contact#quote"><span><strong>${t}</strong><br>${d}</span><span></span>${arrow}</a></li>`).join("")}
-    </ul>
-    <p class="mono">We build with ${brands.join(" · ")}</p>
-  </div>
-</section>
+${servicesGrid()}
 
 <section class="work" id="work" data-track>
   <div class="work__pin">
@@ -215,46 +206,7 @@ ${reviews.length ? `<section class="band band--sand said">
   </div>
 </section>
 
-` : ""}<section class="band calc" id="calculator">
-  <div class="wrap calc__in">
-    <div class="calc__copy">
-      <h2 class="h-lg" data-split>How many metres is that?</h2>
-      <p>Decking boards are sold by the lineal metre. Give us the deck area and a board width and we'll turn it into metres, with a tenth added for cuts.</p>
-      <div class="calc__fields">
-        <label class="field"><span>Area to cover</span>
-          <span class="calc__area"><input type="range" min="4" max="200" value="40" step="1" data-calc-area aria-label="Area in square metres"><output class="mono" data-calc-area-out>40 m²</output></span>
-        </label>
-        <label class="field"><span>Board</span>
-          <select data-calc-width>
-            <option value="140" data-name="Merbau decking 140 × 19">Merbau decking, 140 wide</option>
-            <option value="135" data-name="Boral blackbutt decking 135 × 32">Boral blackbutt decking, 135 wide</option>
-            <option value="90" data-name="Ironash decking 90 × 19">Ironash decking, 90 wide</option>
-            <option value="86" data-name="Spotted gum decking 86 × 19">Spotted gum decking, 86 wide</option>
-            <option value="86" data-name="Jarrah decking 86 × 19">Jarrah decking, 86 wide</option>
-          </select>
-        </label>
-      </div>
-      <p class="calc__small">A guide only. Board sizes vary with the species and the profile, and decking needs gaps, so we confirm the figure in your quote.</p>
-    </div>
-    <div class="calc__out" data-reveal>
-      <div class="calc__floor" data-calc-floor aria-hidden="true"></div>
-      <div class="calc__result">
-        <p class="calc__num"><output data-calc-out>315</output><span>lineal metres</span></p>
-        <a class="btn btn--primary" href="#quote" data-calc-send><span>Price this</span><i class="btn__cell">${arrow}</i></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band band--tight cats">
-  <div class="wrap cats__in">
-    <h2 class="h-md">Catalogues</h2>
-    <ul class="cats__list">
-      ${catalogues.map((c) => `
-      <li data-rule data-reveal><a href="${c.href}" target="_blank" rel="noopener"><strong>${c.name}</strong><span class="mono">${c.size}</span>${arrow}</a></li>`).join("")}
-    </ul>
-  </div>
-</section>
+` : ""}${catalogueShelf()}
 
 ${quoteSection("home")}
 `,

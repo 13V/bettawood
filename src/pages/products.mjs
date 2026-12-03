@@ -1,5 +1,5 @@
 import { categories, services, brands, catalogues } from "../data.mjs";
-import { arrow, btn, photo, pageHead, quoteSection } from "../ui.mjs";
+import { arrow, btn, photo, pageHead, quoteSection, servicesGrid, catalogueShelf } from "../ui.mjs";
 import { drawings } from "../draw.mjs";
 
 export default {
@@ -26,32 +26,9 @@ ${pageHead({ kicker: "Design, build and supply", title: "What we build", lede: "
   </section>`).join("")}
 </div>
 
-<section class="band band--tight band--sand cats" id="how-a-job-runs">
-  <div class="wrap cats__in">
-    <h2 class="h-md">How a job runs</h2>
-    <ul class="cats__list">
-      ${services.map(([t, d]) => `
-      <li data-rule data-reveal><strong>${t}</strong><span>${d}</span></li>`).join("")}
-    </ul>
-  </div>
-</section>
+${servicesGrid("How a job runs", "band--sand")}
 
-<section class="band band--tight">
-  <div class="wrap">
-    <h2 class="h-md">Brands we build with</h2>
-    <p class="lede">${brands.join(" · ")}</p>
-  </div>
-</section>
-
-<section class="band band--tight band--sand cats">
-  <div class="wrap cats__in">
-    <h2 class="h-md">Catalogues</h2>
-    <ul class="cats__list">
-      ${catalogues.map((c) => `
-      <li data-rule data-reveal><a href="${c.href}" target="_blank" rel="noopener"><strong>${c.name}</strong><span class="mono">${c.size}</span>${arrow}</a></li>`).join("")}
-    </ul>
-  </div>
-</section>
+${catalogueShelf()}
 
 ${quoteSection("products")}
 `,
